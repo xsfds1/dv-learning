@@ -1,0 +1,25 @@
+# Simulation outputs
+simv
+simv.*
+csrc/
+*.daidir/
+*.vdb/
+*.fsdb
+*.vpd
+*.vcd
+*.log
+ucli.key
+DVEfiles/
+verdiLog/
+novas.conf
+novas.rc
+build/
+cov_report/
+
+# Editor / OS / Python outputs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

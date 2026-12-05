@@ -1,0 +1,8 @@
+* text=auto
+*.sv text eol=lf
+*.svh text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
