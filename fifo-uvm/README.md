@@ -16,3 +16,17 @@
 - 包含冒烟测试和工厂替换练习；运行入口为 `run.sh`。
 
 当前验证范围为固定 8 位、深度 4 的同步 FIFO；功能覆盖率仅反映已定义的覆盖项。
+
+## 仿真结果截图
+
+FIFO 仿真波形：展示满状态下同时读写、读数据更新和空满标志变化。
+
+![FIFO 仿真波形](images/waveform.png)
+
+FIFO 覆盖率总览（2026-12-09）。
+
+![FIFO 覆盖率报告](images/coverage.png)
+
+FIFO 断言检查报告（2026-12-09）。
+
+![FIFO 断言报告](images/assertions.png)
