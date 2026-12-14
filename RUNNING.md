@@ -32,14 +32,16 @@ bash run.sh wave 1
 lab=apb
 source_dir="$(pwd -P)"
 mkdir -p "$HOME/vcs_build/dv_learning"
-build_dir="$(mktemp -d "$HOME/vcs_build/dv_learning/${lab}.XXXXXX")"
+build_dir="$(mktemp -d "$HOME/vcs_build/dv_learning/${lab}.XXXXXX")" || exit 1
 cd "$build_dir" || exit 1
 vcs -full64 -sverilog -timescale=1ns/1ps -ntb_opts uvm-1.2 \
-    -top "tb_uvm_${lab}" "+incdir+$source_dir" \
+    -debug_access+r -top "tb_uvm_${lab}" "+incdir+$source_dir" \
     "$source_dir/${lab}.sv" "$source_dir/tb_uvm_${lab}.sv" \
     -o simv -l compile.log && \
 ./simv +ntb_random_seed=1 -l seed_1.log
 ```
+
+APB 默认测试会执行 RAL 和虚拟序列。编译选项 `-debug_access+r` 为后门 `peek()` 提供 HDL 读取权限。可在 `seed_1.log` 中查看 `[RAL] BACKDOOR PASS` 和两条 `[VIR] VIRTUAL PASS`，并核对下文列出的错误信息与 UVM 汇总。
 
 编译失败时不会继续运行旧可执行文件。成功编译后，在同一构建目录可用 `./simv +ntb_random_seed=2 -l seed_2.log` 更换 seed；修改源码后重新编译。
 
