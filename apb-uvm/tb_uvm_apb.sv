@@ -142,10 +142,12 @@ class apb_reg_adapter extends uvm_reg_adapter;
     virtual function uvm_sequence_item reg2bus(const ref uvm_reg_bus_op rw);
         apb_item tr;
         tr = apb_item::type_id::create("tr");
-        if (rw.kind == UVM_WRITE)
+        if (rw.kind == UVM_WRITE) begin
             tr.pwrite = 1'b1;
-        else
+        end else begin
             tr.pwrite = 1'b0;
+        end
+
         tr.paddr = rw.addr;
         tr.pwdata = rw.data;
         tr.keep_selected = 1'b0;
@@ -348,7 +350,7 @@ class apb_driver extends uvm_driver #(apb_item);
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         if(!uvm_config_db#(virtual apb_if)::get(this,"", "vif", vif))
-        $fatal(1, "driver cannot get vif");
+            $fatal(1, "driver cannot get vif");
     endfunction
 
     task check_write_during_reset(input logic [7:0] paddr, input logic [31:0] pwdata);
