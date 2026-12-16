@@ -8,6 +8,6 @@ SystemVerilog/UVM 数字 IC 验证学习项目，使用 VCS、Verdi 进行仿真
 | [APB](apb-uvm/README.md) | 寄存器读写、错误响应、等待与连续传输、协议断言、RAL 与虚拟序列 |
 | [轮询仲裁器](arb-uvm/README.md) | 轮询、屏蔽、锁定、停靠与状态参考模型 |
 
-各项目包含 RTL、UVM testbench 和简要说明。运行方法见 [RUNNING.md](RUNNING.md)。
+各项目包含 RTL、UVM testbench 和简要说明。
 
 仲裁器 RTL 来自 [trs-bruce/cbb](https://github.com/trs-bruce/cbb)，来源与许可见 [说明](arb-uvm/SOURCE.md)。
